@@ -10,7 +10,7 @@
 | 2 | 组型A/B错配 | `rds/cuts/cut_02_group_ab.py` | 未接线 |
 | 3 | PI未登记升播 | `rds/cuts/cut_03_pi_catalog.py` | 未接线 |
 | 4 | AF列表截断 | `rds/cuts/cut_04_af_trunc.py` | 未接线 |
-| 5 | CT时钟组回绕 | `rds/cuts/cut_05_ct_wrap.py` | 未接线 |
+| 5 | CT时钟组回绕 | `rds/cuts/cut_05_ct_wrap.py` | 已接线：翻零旧节拍整帧丢弃，节拍账认领串行化 |
 | 6 | TMC事件体畸形 | `rds/cuts/cut_06_tmc_body.py` | 未接线 |
 | 7 | 双编码器争用 | `rds/cuts/cut_07_encoder_lane.py` | 未接线 |
 | 8 | 节目名半截 | `rds/cuts/cut_08_ps_half.py` | 未接线 |

@@ -148,6 +148,7 @@ textarea { min-height: 96px; resize: vertical; }
 .reel-card.on { border-color: var(--teal); }
 .reel-card.bad { box-shadow: inset 3px 0 0 var(--coral); }
 .reel-card.good { box-shadow: inset 3px 0 0 var(--ok); }
+.reel-card.warn { box-shadow: inset 3px 0 0 #c9a24a; }
 .tick, .meta, .ps, .sub { color: var(--muted); font-size: 12px; }
 .reel-card strong { font-size: 15px; }
 .chip {
@@ -160,6 +161,16 @@ textarea { min-height: 96px; resize: vertical; }
 }
 .chip.good { color: var(--teal); }
 .chip.bad { color: var(--coral); }
+.chip.warn { color: #c9a24a; }
+.wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tag {
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: #4a4038;
+}
+.tag.good { color: var(--teal); }
+.tag.bad { color: var(--coral); }
 
 .composer { padding: 0 14px 12px; display: grid; gap: 8px; }
 .composer .row { justify-content: flex-end; }

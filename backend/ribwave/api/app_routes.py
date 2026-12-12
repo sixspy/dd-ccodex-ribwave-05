@@ -58,7 +58,7 @@ def build_router(settings: Settings):
     @router.post("/api/studio/decode")
     def studio_decode(body: DecodeBody, staff: dict = Depends(require_staff)) -> dict:
         del staff
-        with DeskConnection(settings.db_path) as con:
+        with DeskConnection(settings.db_path, write=False) as con:
             return preview.run(con, body.hex_body)
 
     @router.get("/api/studio/on-air")
@@ -75,6 +75,11 @@ def build_router(settings: Settings):
     def studio_power(staff: dict = Depends(require_staff)) -> list:
         del staff
         return boards.power_needles()
+
+    @router.get("/api/studio/clock-ledger")
+    def studio_clock_ledger(staff: dict = Depends(require_staff)) -> list:
+        del staff
+        return boards.clock_ledger()
 
     return router
 

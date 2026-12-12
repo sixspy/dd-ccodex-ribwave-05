@@ -6,4 +6,4 @@ SYMPTOM = "时钟回绕被当作全新节拍写入"
 
 
 def wired() -> bool:
-    return False
+    return True

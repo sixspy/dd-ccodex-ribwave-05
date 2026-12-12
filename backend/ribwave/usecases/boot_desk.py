@@ -119,6 +119,7 @@ class BootDesk:
                 minute=int(spec.get("minute_of_clock") or 0),
                 offset_sign=int(spec.get("offset_sign") or 1),
                 half_hours=int(spec.get("half_hours") or 0),
+                sequence=int(spec.get("sequence") or 0),
             )
         af = spec.get("af")
         pair = None if not af else (int(af[0]), int(af[1]))

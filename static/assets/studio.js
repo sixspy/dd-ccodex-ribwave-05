@@ -123,6 +123,9 @@ createApp({
           body: JSON.stringify(form.value),
         });
         preview.value = result.preview;
+        if (result.reel && result.reel.verdict === "dropped") {
+          err.value = "翻零回绕的旧节拍已整帧丢弃：播出册零增零改，废组匣不收";
+        }
         await refresh();
         const found = reels.value.find((row) => row.reel_no === form.value.reel_no);
         if (found) selectedId.value = found.id;

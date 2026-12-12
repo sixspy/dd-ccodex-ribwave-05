@@ -149,8 +149,9 @@ class GroupCodec:
         minute: int,
         offset_sign: int,
         half_hours: int,
+        sequence: int = 0,
     ) -> RdsGroup:
-        aux, block_c, block_d = clock_words(mjd, hour, minute, offset_sign, half_hours)
+        aux, block_c, block_d = clock_words(mjd, hour, minute, offset_sign, half_hours, sequence)
         return self.build(pi, 4, "A", tp, pty, aux, block_c, block_d)
 
     def interpret(self, group: RdsGroup) -> dict:

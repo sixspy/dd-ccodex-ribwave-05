@@ -36,3 +36,11 @@ uvicorn ribwave.app:app --host 127.0.0.1 --port 15211
 - `GET /api/studio/on-air`
 - `GET /api/studio/scrap`
 - `GET /api/studio/power`
+- `GET /api/studio/clock-ledger` 时钟组节拍账（每个节目识别一条最新节拍）
+
+## 时钟组翻零回绕
+
+4A 时钟组块 2 低五位里的三位是字节流序号，满 7 翻回 0。翻零本身不算新节拍：
+节拍账按日历分钟记，只有严格往前的报时才认领成功、写进播出册。认领失败的旧帧
+整帧丢弃——播出册零增零改，废组匣不收，带轴时间线也不留新卡。认领是一条带条件
+的 UPSERT，跑在 `BEGIN IMMEDIATE` 写事务里，两路编码器并发时只有一路能写成。

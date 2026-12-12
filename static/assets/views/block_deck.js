@@ -18,6 +18,9 @@ window.BlockDeck = {
       if (!rows.length) return "这组没有交替频率";
       return rows.map((item) => item.label).join("  ");
     },
+    wrap() {
+      return (this.preview && this.preview.clock_wrap) || null;
+    },
   },
   methods: {
     bitHint(block) {
@@ -58,6 +61,14 @@ window.BlockDeck = {
           <span v-if="preview.radiotext && preview.radiotext.text"> · 文本 {{ preview.radiotext.text }}</span>
         </div>
         <div class="sub">{{ afText }}</div>
+        <div class="sub wrap" v-if="wrap">
+          <span class="tag" :class="wrap.stale ? 'bad' : 'good'">
+            {{ wrap.stale ? '翻零回绕·旧节拍' : '节拍向前' }}
+          </span>
+          序号 {{ wrap.sequence }}<template v-if="wrap.sequence_wrapped">（刚翻零）</template>
+          · 本帧 {{ wrap.beat_iso }}
+          <template v-if="wrap.last_iso"> · 已入册 {{ wrap.last_iso }}</template>
+        </div>
         <ul class="reasons" v-if="preview.reasons && preview.reasons.length">
           <li v-for="(reason, index) in preview.reasons" :key="index">{{ reason.text }}</li>
         </ul>

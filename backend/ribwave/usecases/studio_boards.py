@@ -13,6 +13,7 @@ from ribwave.domain.ps_buffer import PsBuffer
 from ribwave.domain.radiotext import RtBuffer
 from ribwave.repos.air_repo import AirRepo
 from ribwave.repos.base import DeskConnection
+from ribwave.repos.clock_repo import ClockRepo
 from ribwave.repos.pi_repo import PiRepo
 from ribwave.repos.power_repo import PowerRepo
 from ribwave.repos.reel_repo import ReelRepo
@@ -27,13 +28,14 @@ class StudioBoards:
         self.scrap = ScrapRepo()
         self.power = PowerRepo()
         self.programs = PiRepo()
+        self.beats = ClockRepo()
 
     def reel_timeline(self) -> list[dict]:
-        with DeskConnection(self.settings.db_path) as con:
+        with DeskConnection(self.settings.db_path, write=False) as con:
             return self.reels.list_recent(con)
 
     def on_air(self) -> list[dict]:
-        with DeskConnection(self.settings.db_path) as con:
+        with DeskConnection(self.settings.db_path, write=False) as con:
             slots = self.air.list_recent(con)
             catalog = {row["pi_hex"]: row for row in self.programs.list_all(con)}
         ps_map, af_map, rt_map = _assemble(slots)
@@ -52,12 +54,16 @@ class StudioBoards:
         return view
 
     def scrap_pile(self) -> list[dict]:
-        with DeskConnection(self.settings.db_path) as con:
+        with DeskConnection(self.settings.db_path, write=False) as con:
             return [ticket.as_dict() for ticket in self.scrap.list_recent(con)]
 
     def power_needles(self) -> list[dict]:
-        with DeskConnection(self.settings.db_path) as con:
+        with DeskConnection(self.settings.db_path, write=False) as con:
             return [needle.as_dict() for needle in self.power.list_latest(con)]
+
+    def clock_ledger(self) -> list[dict]:
+        with DeskConnection(self.settings.db_path, write=False) as con:
+            return self.beats.list_all(con)
 
 
 def _assemble(slots: list[AirSlot]) -> tuple[dict[str, PsBuffer], dict[str, AfPlan], dict[tuple[str, str], RtBuffer]]:
